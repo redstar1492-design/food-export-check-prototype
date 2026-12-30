@@ -26,3 +26,8 @@ document.addEventListener('click', e => {
 $('#ing').addEventListener('input', e => { p.ing = e.target.value; p.done = {}; draw(); });
 $('#label').addEventListener('input', e => { p.label = e.target.value; draw(); });
 pick(0);
+
+const TABS = ['understand', 'structure', 'demo', 'screens'];
+function show() { const k = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : TABS[0]; TABS.forEach(t => { $('#' + t).hidden = t !== k; $('#t-' + t).setAttribute('aria-selected', t === k); }); scrollTo(0, 0); }
+document.querySelector('nav').addEventListener('click', e => { const t = e.target.dataset.tab; if (t) { history.replaceState(null, '', '#' + t); show(); } });
+addEventListener('hashchange', show); show();
